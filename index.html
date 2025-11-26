@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+  <title>가톨릭대 캠퍼스맵 장애인용</title>
+
+  <meta name="description" content="가톨릭대 캠퍼스 접근성 지도 - 엘리베이터, 자동문, 무계단 경로 안내" />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="manifest" href="manifest.json">
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(console.warn);
+      });
+    }
+  </script>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <!-- Leaflet Routing Machine CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>가톨릭대 캠퍼스맵 장애인용</h1>
+    <div class="actions">
+        <div class="route-mini" role="search">
+        <!-- 출발지 선택 -->
+        <select id="from">
+          <option value="">출발지 선택</option>
+          <option value="정문">정문</option>
+          <option value="김수환관">김수환관(K)</option>
+          <option value="니콜스관">니콜스관(N)</option>
+          <option value="다솔관">다솔관(D)</option>
+          <option value="마리아관">마리아관(M)</option>
+          <option value="미카엘관">미카엘관(H)</option>
+          <option value="안드레아관">안드레아관(A)</option>
+          <option value="중앙도서관">중앙도서관(L)</option>
+          <option value="학생미래인재관">학생미래인재관(B)</option>
+        </select>
+
+        <span class="sep">→</span>
+
+        <!-- 도착지 선택 -->
+        <select id="to">
+          <option value="">도착지 선택</option>
+          <option value="정문">정문</option>
+          <option value="김수환관">김수환관(K)</option>
+          <option value="니콜스관">니콜스관(N)</option>
+          <option value="다솔관">다솔관(D)</option>
+          <option value="마리아관">마리아관(M)</option>
+          <option value="미카엘관">미카엘관(H)</option>
+          <option value="안드레아관">안드레아관(A)</option>
+          <option value="중앙도서관">중앙도서관(L)</option>
+          <option value="학생미래인재관">학생미래인재관(B)</option>
+        </select>
+
+        <button id="routeBtn" type="button" title="경로 탐색">길찾기</button>
+      </div>
+
+
+      <button id="locateBtn" type="button">내 위치</button>
+
+      <select id="profile">
+        <!-- 기본값: 아직 선택 안 한 상태 -->
+        <option value="default">이용자 유형 선택</option>
+        <option value="wheelchair">휠체어 사용자</option>
+        <option value="hearing">청각장애</option>
+        <option value="vision">시각장애</option>
+      </select>
+
+
+      <!-- 장소검색 입력 제거 -->
+      <!-- <input id="search" placeholder="장소 검색 (예: 김수환관)" /> -->
+
+      <button id="ttsBtn">현재 경로 음성안내</button>
+      <label style="display:flex;gap:6px;align-items:center;margin-left:8px;">
+        <input type="checkbox" id="autotrack" checked /> 자동 추적
+      </label>
+    </div>
+  </header>
+
+  <main>
+    <div id="map"></div>
+
+    <aside id="panel" class="sheet-half">
+      <!-- 바텀시트 핸들 -->
+      <div class="sheet-handle" aria-label="정보 패널 접기/펼치기" role="button" tabindex="0">
+        <span class="sheet-grip"></span>
+      </div>
+
+      <!-- 패널 내용: 정보 패널만 -->
+      <div class="panel-content">
+        <section class="info-panel">
+          <h2>정보 패널</h2>
+          <div id="info">마커를 클릭하면 접근성 정보를 보여줍니다.</div>
+        </section>
+      </div>
+
+    </aside>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.js"></script>
+  <script src="app.js"></script>
+  <div id="coordbox" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,1719 @@
+{
+  "nodes": {
+    "gate": {
+      "name": "정문",
+      "lat": 37.485934,
+      "lng": 126.804681
+    },
+    "ss_enter": {
+      "name": "성심 출입구",
+      "lat": 37.485914,
+      "lng": 126.803852
+    },
+    "kimsu_enter": {
+      "name": "김수환관 1층 출입구",
+      "lat": 37.485585,
+      "lng": 126.803694
+    },
+    "kimsu_elev1": {
+      "name": "김수환관 엘리베이터",
+      "lat": 37.485580,
+      "lng": 126.803604
+    },
+    "kimsu_4f_exit": {
+      "name": "김수환관 4층 출입구",
+      "lat": 37.485559,
+      "lng": 126.803501
+    },
+    "route_stepano": {
+      "name": "스테파노 앞 코너",
+      "lat": 37.485559,
+      "lng": 126.803501
+    },
+    "betweenNandM": {
+      "name": "니콜스 마리아 사이",
+      "lat": 37.485545,
+      "lng": 126.802770
+    },
+    "maria_enter": {
+      "name": "마리아관 출입구",
+      "lat": 37.486296,
+      "lng": 126.802527
+    },
+    "maria_elev1": {
+      "name": "마리아관 엘리베이터",
+      "lat": 37.486371,
+      "lng": 126.802606
+    },
+    "ds_exit": {
+      "name": "다솔관 2층 출입구",
+      "lat": 37.485916,
+      "lng": 126.801458
+    },
+    "nicols_enter": {
+      "name": "니콜스관 1층 출입구",
+      "lat": 37.485677,
+      "lng": 126.802605
+    },
+    "nicols": {
+      "name": "니콜스관",
+      "lat": 37.486234,
+      "lng": 126.802308
+    },
+    "shindorim": {
+      "name": "니콜스관 4층 출입구",
+      "lat": 37.486025,
+      "lng": 126.801644
+    },
+        "ds_3f_exit": {
+      "name": "다솔관 3층 출입구",
+      "lat": 37.485745,
+      "lng": 126.800841
+    },
+    "ds_mica_ramp_mid": {
+      "name": "경사로",
+      "lat": 37.486120,
+      "lng": 126.800664
+    },
+    "mikael_enter": {
+      "name": "미카엘관 출입구",
+      "lat": 37.486346,
+      "lng": 126.800299
+    },
+    "central_lib_enter": {
+      "name": "중앙도서관 출입구",
+      "lat": 37.486889,
+      "lng": 126.800105
+    },
+    "mica_to_lib_c1": {
+      "name": "미카엘→도서관 경로1",
+      "lat": 37.486409,
+      "lng": 126.800500
+    },
+    "mica_to_lib_c2": {
+      "name": "미카엘→도서관 경로2",
+      "lat": 37.486929,
+      "lng": 126.800286
+    },
+    "future_enter_1f": {
+      "name": "학생미래인재관 1층 출입구",
+      "lat": 37.486644,
+      "lng": 126.801406
+    },
+    "future_enter_3f": {
+      "name": "학생미래인재관 3층 출입구",
+      "lat": 37.486343,
+      "lng": 126.800932
+    },
+    "andrea_enter": {
+      "name": "안드레아관 출입구",
+      "lat": 37.485695,
+      "lng": 126.802784
+    }
+
+
+  },
+
+  "segments": [
+    {
+      "id": "S_gate_ss",
+      "from": "gate",
+      "to": "ss_enter",
+      "stepText": "정문에서 성심 출입구까지 이동합니다."
+    },
+    {
+      "id": "S_gate_kimsu",
+      "from": "gate",
+      "to": "kimsu_enter",
+      "stepText": "정문에서 김수환관 1층 출입구로 이동합니다."
+    },
+    {
+      "id": "S_kimsu_enter_to_elev",
+      "from": "kimsu_enter",
+      "to": "kimsu_elev1",
+      "stepText": "김수환관 1층 출입구에서 엘리베이터로 이동합니다."
+    },
+    {
+      "id": "S_kimsu_elev_to_4f",
+      "from": "kimsu_elev1",
+      "to": "kimsu_4f_exit",
+      "stepText": "김수환관 엘리베이터를 이용해 4층 출입구로 이동합니다."
+    },
+    {
+      "id": "S_4f_to_stepano",
+      "from": "kimsu_4f_exit",
+      "to": "route_stepano",
+      "stepText": "김수환관 4층 출입구에서 스테파노 앞 코너로 이동합니다."
+    },
+    {
+      "id": "S_stepano_to_betweenNM",
+      "from": "route_stepano",
+      "to": "betweenNandM",
+      "stepText": "스테파노 앞 코너에서 니콜스관과 마리아관 사이 지점으로 이동합니다."
+    },
+    {
+      "id": "S_betweenNM_to_maria",
+      "from": "betweenNandM",
+      "to": "maria_enter",
+      "stepText": "니콜스관과 마리아관 사이 지점에서 마리아관 출입구로 이동합니다."
+    },
+
+    {
+      "id": "S_ss_to_gate",
+      "from": "ss_enter",
+      "to": "gate",
+      "stepText": "성심 출입구에서 정문으로 이동합니다."
+    },
+    {
+      "id": "S_maria_to_betweenNM",
+      "from": "maria_enter",
+      "to": "betweenNandM",
+      "stepText": "마리아관 출입구에서 니콜스관과 마리아관 사이 지점으로 이동합니다."
+    },
+    {
+      "id": "S_betweenNM_to_stepano_back",
+      "from": "betweenNandM",
+      "to": "route_stepano",
+      "stepText": "니콜스관과 마리아관 사이 지점에서 스테파노 앞 코너로 이동합니다."
+    },
+    {
+      "id": "S_stepano_to_4f_back",
+      "from": "route_stepano",
+      "to": "kimsu_4f_exit",
+      "stepText": "스테파노 앞 코너에서 김수환관 4층 출입구로 이동합니다."
+    },
+    {
+      "id": "S_4f_to_kimsu_elev_back",
+      "from": "kimsu_4f_exit",
+      "to": "kimsu_elev1",
+      "stepText": "김수환관 4층 출입구에서 김수환관 엘리베이터로 이동합니다."
+    },
+    {
+      "id": "S_kimsu_elev_to_enter_back",
+      "from": "kimsu_elev1",
+      "to": "kimsu_enter",
+      "stepText": "김수환관 엘리베이터에서 김수환관 1층 출입구로 이동합니다."
+    },
+    {
+      "id": "S_kimsu_enter_to_gate",
+      "from": "kimsu_enter",
+      "to": "gate",
+      "stepText": "김수환관 1층 출입구에서 정문으로 이동합니다."
+    },
+        {
+      "id": "S_betweenNM_to_nicols",
+      "from": "betweenNandM",
+      "to": "nicols_enter",
+      "stepText": "니콜스관과 마리아관 사이 지점에서 니콜스관 1층 출입구로 이동합니다."
+    },
+    {
+      "id": "S_maria_to_mariaElev",
+      "from": "maria_enter",
+      "to": "maria_elev1",
+      "stepText": "마리아관 출입구에서 마리아관 엘리베이터로 이동합니다."
+    },
+    {
+      "id": "S_mariaElev_to_nicols",
+      "from": "maria_elev1",
+      "to": "nicols",
+      "stepText": "마리아관 엘리베이터를 이용해 니콜스관으로 이동합니다."
+    },
+        {
+      "id": "S_nicols_to_betweenNM",
+      "from": "nicols_enter",
+      "to": "betweenNandM",
+      "stepText": "니콜스관 1층 출입구에서 니콜스관과 마리아관 사이 지점으로 이동합니다."
+    },
+    {
+      "id": "S_nicols_to_mariaElev",
+      "from": "nicols",
+      "to": "maria_elev1",
+      "stepText": "니콜스관에서 마리아관 엘리베이터로 이동합니다."
+    },
+    {
+      "id": "S_mariaElev_to_maria",
+      "from": "maria_elev1",
+      "to": "maria_enter",
+      "stepText": "마리아관 엘리베이터에서 마리아관 출입구로 이동합니다."
+    },
+    {
+      "id": "S_nicols_to_shindorim",
+      "from": "nicols",
+      "to": "shindorim",
+      "stepText": "니콜스관에서 니콜스관 4층 출입구로 이동합니다."
+    },
+    {
+      "id": "S_shindorim_to_ds",
+      "from": "shindorim",
+      "to": "ds_exit",
+      "stepText": "니콜스관 4층 출입구에서 다솔관 2층 출입구로 이동합니다."
+    },
+    {
+      "id": "S_ds_to_shindorim",
+      "from": "ds_exit",
+      "to": "shindorim",
+      "stepText": "다솔관 2층 출입구에서 니콜스관 4층 출입구로 이동합니다."
+    },
+    {
+      "id": "S_shindorim_to_nicols",
+      "from": "shindorim",
+      "to": "nicols",
+      "stepText": "니콜스관 4층 출입구에서 니콜스관으로 이동합니다."
+    },
+    {
+      "id": "S_mariaElev_to_maria_back",
+      "from": "maria_elev1",
+      "to": "maria_enter",
+      "stepText": "마리아관 엘리베이터에서 마리아관 출입구로 이동합니다."
+    },
+    {
+      "id": "S_ds_to_ds3f",
+      "from": "ds_exit",
+      "to": "ds_3f_exit",
+      "stepText": "다솔관 2층 출입구에서 엘리베이터를 이용해 3층 출입구로 이동합니다."
+    },
+    {
+      "id": "S_ds3f_to_rampMid",
+      "from": "ds_3f_exit",
+      "to": "ds_mica_ramp_mid",
+      "stepText": "다솔관 3층 출입구에서 경사로를 따라 미카엘관 방향으로 이동합니다."
+    },
+    {
+      "id": "S_rampMid_to_mikael",
+      "from": "ds_mica_ramp_mid",
+      "to": "mikael_enter",
+      "stepText": "경사로를 따라 계속 이동하여 미카엘관 출입구로 이동합니다."
+    },
+    {
+      "id": "S_mikael_to_rampMid",
+      "from": "mikael_enter",
+      "to": "ds_mica_ramp_mid",
+      "stepText": "미카엘관 출입구에서 경사로를 따라 다솔관 방향으로 이동합니다."
+    },
+    {
+      "id": "S_rampMid_to_ds3f_back",
+      "from": "ds_mica_ramp_mid",
+      "to": "ds_3f_exit",
+      "stepText": "경사로를 따라 이동하여 다솔관 3층 출입구로 이동합니다."
+    },
+    {
+      "id": "S_ds3f_to_ds_back",
+      "from": "ds_3f_exit",
+      "to": "ds_exit",
+      "stepText": "다솔관 3층 출입구에서 엘리베이터를 이용해 2층 출입구로 이동합니다."
+    },
+    {
+      "id": "S_rampMid_to_centralLib",
+      "from": "ds_mica_ramp_mid",
+      "to": "central_lib_enter",
+      "stepText": "경사로에서 중앙도서관 출입구로 이동합니다."
+    },
+    {
+      "id": "S_centralLib_to_rampMid",
+      "from": "central_lib_enter",
+      "to": "ds_mica_ramp_mid",
+      "stepText": "중앙도서관 출입구에서 경사로로 이동합니다."
+    },
+    {
+      "id": "S_mikael_to_c1_direct",
+      "from": "mikael_enter",
+      "to": "mica_to_lib_c1",
+      "stepText": "미카엘관 출입구에서 중앙도서관 방향으로 이동합니다."
+    },
+    {
+      "id": "S_c1_to_c2_direct",
+      "from": "mica_to_lib_c1",
+      "to": "mica_to_lib_c2",
+      "stepText": "통로를 따라 두 번째 지점으로 이동합니다."
+    },
+    {
+      "id": "S_c2_to_centralLib_direct",
+      "from": "mica_to_lib_c2",
+      "to": "central_lib_enter",
+      "stepText": "두 번째 지점에서 중앙도서관 출입구로 이동합니다."
+    },
+    {
+      "id": "S_centralLib_to_c2_direct",
+      "from": "central_lib_enter",
+      "to": "mica_to_lib_c2",
+      "stepText": "중앙도서관 출입구에서 미카엘관 방향으로 이동합니다."
+    },
+    {
+      "id": "S_c2_to_c1_direct_back",
+      "from": "mica_to_lib_c2",
+      "to": "mica_to_lib_c1",
+      "stepText": "통로를 따라 첫 번째 지점으로 이동합니다."
+    },
+    {
+      "id": "S_c1_to_mikael_direct_back",
+      "from": "mica_to_lib_c1",
+      "to": "mikael_enter",
+      "stepText": "첫 번째 지점에서 미카엘관 출입구로 이동합니다."
+    },
+    {
+      "id": "S_nicols4f_to_future1f",
+      "from": "shindorim",
+      "to": "future_enter_1f",
+      "stepText": "니콜스관 4층 출입구에서 학생미래인재관 1층 출입구로 이동합니다."
+    },
+     {
+      "id": "S_future1f_to_shindorim",
+      "from": "future_enter_1f",
+      "to": "shindorim",
+      "stepText": "학생미래인재관 1층 출입구에서 니콜스관 4층 출입구로 이동합니다."
+    },
+    {
+      "id": "S_ds_to_future1f",
+      "from": "ds_exit",
+      "to": "future_enter_1f",
+      "stepText": "다솔관 2층 출입구에서 학생미래인재관 1층 출입구로 이동합니다."
+    },
+    {
+      "id": "S_future1f_to_ds",
+      "from": "future_enter_1f",
+      "to": "ds_exit",
+      "stepText": "학생미래인재관 1층 출입구에서 다솔관 2층 출입구로 이동합니다."
+    },
+    {
+      "id": "S_rampMid_to_future3f",
+      "from": "ds_mica_ramp_mid",
+      "to": "future_enter_3f",
+      "stepText": "경사로 중간 지점에서 학생미래인재관 3층 출입구로 이동합니다."
+    },
+    {
+      "id": "S_future3f_to_rampMid",
+      "from": "future_enter_3f",
+      "to": "ds_mica_ramp_mid",
+      "stepText": "학생미래인재관 3층 출입구에서 경사로 중간 지점으로 이동합니다."
+    },
+    {
+      "id": "S_betweenNM_to_andrea",
+      "from": "betweenNandM",
+      "to": "andrea_enter",
+      "stepText": "니콜스관과 마리아관 사이 지점에서 안드레아관 출입구로 이동합니다."
+    },
+    {
+      "id": "S_andrea_to_betweenNM",
+      "from": "andrea_enter",
+      "to": "betweenNandM",
+      "stepText": "안드레아관 출입구에서 니콜스관과 마리아관 사이 지점으로 이동합니다."
+    },
+    {
+      "id": "S_maria_to_andrea",
+      "from": "maria_enter",
+      "to": "andrea_enter",
+      "stepText": "마리아관 출입구에서 안드레아관 출입구로 이동합니다."
+    },
+    {
+      "id": "S_andrea_to_maria",
+      "from": "andrea_enter",
+      "to": "maria_enter",
+      "stepText": "안드레아관 출입구에서 마리아관 출입구로 이동합니다."
+    },
+    {
+      "id": "S_nicols_to_andrea",
+      "from": "nicols_enter",
+      "to": "andrea_enter",
+      "stepText": "니콜스관 1층 출입구에서 안드레아관 출입구로 이동합니다."
+    },
+    {
+      "id": "S_andrea_to_nicols",
+      "from": "andrea_enter",
+      "to": "nicols_enter",
+      "stepText": "안드레아관 출입구에서 니콜스관 1층 출입구로 이동합니다."
+    }
+
+
+
+
+
+
+  ], 
+
+
+
+
+  "routes": [
+    {
+      "id": "gate_to_kimsu",
+      "from": "정문",
+      "to": "김수환관",
+      "profile": "default",
+      "segments": ["S_gate_ss"],
+      "title": "정문 → 김수환관"
+    },
+
+    {
+      "id": "gate_to_maria",
+      "from": "정문",
+      "to": "마리아관",
+      "profile": "default",
+      "segments": [
+        "S_gate_kimsu",
+        "S_kimsu_enter_to_elev",
+        "S_kimsu_elev_to_4f",
+        "S_4f_to_stepano",
+        "S_stepano_to_betweenNM",
+        "S_betweenNM_to_maria"
+      ],
+      "title": "정문 → 마리아관"
+    },
+
+    {
+      "id": "kimsu_to_maria",
+      "from": "김수환관",
+      "to": "마리아관",
+      "profile": "default",
+      "segments": [
+        "S_kimsu_elev_to_4f",
+        "S_4f_to_stepano",
+        "S_stepano_to_betweenNM",
+        "S_betweenNM_to_maria"
+      ],
+      "title": "김수환관 → 마리아관"
+    },
+
+    {
+      "id": "kimsu_to_gate",
+      "from": "김수환관",
+      "to": "정문",
+      "profile": "default",
+      "segments": ["S_ss_to_gate"],
+      "title": "김수환관 → 정문"
+    },
+
+    {
+      "id": "maria_to_gate",
+      "from": "마리아관",
+      "to": "정문",
+      "profile": "default",
+      "segments": [
+        "S_maria_to_betweenNM",
+        "S_betweenNM_to_stepano_back",
+        "S_stepano_to_4f_back",
+        "S_4f_to_kimsu_elev_back",
+        "S_kimsu_elev_to_enter_back",
+        "S_kimsu_enter_to_gate"
+      ],
+      "title": "마리아관 → 정문"
+    },
+
+    {
+      "id": "maria_to_kimsu",
+      "from": "마리아관",
+      "to": "김수환관",
+      "profile": "default",
+      "segments": [
+        "S_maria_to_betweenNM",
+        "S_betweenNM_to_stepano_back",
+        "S_stepano_to_4f_back",
+        "S_4f_to_kimsu_elev_back"
+      ],
+      "title": "마리아관 → 김수환관"
+    },
+ 
+    {
+      "id": "gate_to_nicols_floor1",
+      "from": "정문",
+      "to": "니콜스관",
+      "profile": "default",
+      "segments": [
+        "S_gate_kimsu",
+        "S_kimsu_enter_to_elev",
+        "S_kimsu_elev_to_4f",
+        "S_4f_to_stepano",
+        "S_stepano_to_betweenNM",
+        "S_betweenNM_to_nicols"
+      ],
+      "title": "정문 → 니콜스관 (1층)"
+    },
+    {
+      "id": "gate_to_nicols_elev",
+      "from": "정문",
+      "to": "니콜스관",
+      "profile": "default",
+      "segments": [
+        "S_gate_kimsu",
+        "S_kimsu_enter_to_elev",
+        "S_kimsu_elev_to_4f",
+        "S_4f_to_stepano",
+        "S_stepano_to_betweenNM",
+        "S_betweenNM_to_maria",
+        "S_maria_to_mariaElev",
+        "S_mariaElev_to_nicols"
+      ],
+      "title": "정문 → 니콜스관"
+    },
+        {
+      "id": "nicols_to_gate_floor1",
+      "from": "니콜스관",
+      "to": "정문",
+      "profile": "default",
+      "segments": [
+        "S_nicols_to_betweenNM",
+        "S_betweenNM_to_stepano_back",
+        "S_stepano_to_4f_back",
+        "S_4f_to_kimsu_elev_back",
+        "S_kimsu_elev_to_enter_back",
+        "S_kimsu_enter_to_gate"
+      ],
+      "title": "니콜스관 → 정문 (1층)"
+    },
+    {
+      "id": "nicols_to_gate_elev",
+      "from": "니콜스관",
+      "to": "정문",
+      "profile": "default",
+      "segments": [
+        "S_nicols_to_mariaElev",
+        "S_mariaElev_to_maria",
+        "S_maria_to_betweenNM",
+        "S_betweenNM_to_stepano_back",
+        "S_stepano_to_4f_back",
+        "S_4f_to_kimsu_elev_back",
+        "S_kimsu_elev_to_enter_back",
+        "S_kimsu_enter_to_gate"
+      ],
+      "title": "니콜스관 → 정문"
+    },
+    {
+      "id": "kimsu_to_nicols_elev",
+      "from": "김수환관",
+      "to": "니콜스관",
+      "profile": "default",
+      "segments": [
+        "S_kimsu_elev_to_4f",
+        "S_4f_to_stepano",
+        "S_stepano_to_betweenNM",
+        "S_betweenNM_to_maria",
+        "S_maria_to_mariaElev",
+        "S_mariaElev_to_nicols"
+      ],
+      "title": "김수환관 → 니콜스관"
+    },
+    {
+      "id": "nicols_to_kimsu_elev",
+      "from": "니콜스관",
+      "to": "김수환관",
+      "profile": "default",
+      "segments": [
+        "S_nicols_to_mariaElev",
+        "S_mariaElev_to_maria",
+        "S_maria_to_betweenNM",
+        "S_betweenNM_to_stepano_back",
+        "S_stepano_to_4f_back",
+        "S_4f_to_kimsu_elev_back"
+      ],
+      "title": "니콜스관 → 김수환관"
+    },
+    {
+      "id": "gate_to_ds",
+      "from": "정문",
+      "to": "다솔관",
+      "profile": "default",
+      "segments": [
+        "S_gate_kimsu",
+        "S_kimsu_enter_to_elev",
+        "S_kimsu_elev_to_4f",
+        "S_4f_to_stepano",
+        "S_stepano_to_betweenNM",
+        "S_betweenNM_to_maria",
+        "S_maria_to_mariaElev",
+        "S_mariaElev_to_nicols",
+        "S_nicols_to_shindorim",
+        "S_shindorim_to_ds"
+      ],
+      "title": "정문 → 다솔관"
+    },
+    {
+      "id": "ds_to_gate",
+      "from": "다솔관",
+      "to": "정문",
+      "profile": "default",
+      "segments": [
+        "S_ds_to_shindorim",
+        "S_shindorim_to_nicols",
+        "S_nicols_to_mariaElev",        
+        "S_mariaElev_to_maria_back",   
+        "S_maria_to_betweenNM",         
+        "S_betweenNM_to_stepano_back",  
+        "S_stepano_to_4f_back",         
+        "S_4f_to_kimsu_elev_back",      
+        "S_kimsu_elev_to_enter_back",  
+        "S_kimsu_enter_to_gate"       
+      ],
+      "title": "다솔관 → 정문"
+    },
+    {
+      "id": "kimsu_to_ds",
+      "from": "김수환관",
+      "to": "다솔관",
+      "profile": "default",
+      "segments": [
+        "S_kimsu_elev_to_4f",
+        "S_4f_to_stepano",
+        "S_stepano_to_betweenNM",
+        "S_betweenNM_to_maria",
+        "S_maria_to_mariaElev",
+        "S_mariaElev_to_nicols",
+        "S_nicols_to_shindorim",
+        "S_shindorim_to_ds"
+      ],
+      "title": "김수환관 → 다솔관"
+    },
+    {
+      "id": "ds_to_kimsu",
+      "from": "다솔관",
+      "to": "김수환관",
+      "profile": "default",
+      "segments": [
+        "S_ds_to_shindorim",
+        "S_shindorim_to_nicols",
+        "S_nicols_to_mariaElev",
+        "S_mariaElev_to_maria_back",
+        "S_maria_to_betweenNM",
+        "S_betweenNM_to_stepano_back",
+        "S_stepano_to_4f_back",
+        "S_4f_to_kimsu_elev_back"
+      ],
+      "title": "다솔관 → 김수환관"
+    },
+    {
+      "id": "maria_to_ds",
+      "from": "마리아관",
+      "to": "다솔관",
+      "profile": "default",
+      "segments": [
+        "S_maria_to_mariaElev",
+        "S_mariaElev_to_nicols",
+        "S_nicols_to_shindorim",
+        "S_shindorim_to_ds"
+      ],
+      "title": "마리아관 → 다솔관"
+    },
+    {
+      "id": "ds_to_maria",
+      "from": "다솔관",
+      "to": "마리아관",
+      "profile": "default",
+      "segments": [
+        "S_ds_to_shindorim",
+        "S_shindorim_to_nicols",
+        "S_nicols_to_mariaElev",
+        "S_mariaElev_to_maria_back"
+      ],
+      "title": "다솔관 → 마리아관"
+    },
+    {
+      "id": "nicols_to_ds",
+      "from": "니콜스관",
+      "to": "다솔관",
+      "profile": "default",
+      "segments": [
+        "S_nicols_to_shindorim",
+        "S_shindorim_to_ds"
+      ],
+      "title": "니콜스관 → 다솔관"
+    },
+    {
+      "id": "ds_to_nicols",
+      "from": "다솔관",
+      "to": "니콜스관",
+      "profile": "default",
+      "segments": [
+        "S_ds_to_shindorim",
+        "S_shindorim_to_nicols"
+      ],
+      "title": "다솔관 → 니콜스관"
+    },
+    {
+      "id": "gate_to_mikael",
+      "from": "정문",
+      "to": "미카엘관",
+      "profile": "default",
+      "segments": [
+        "S_gate_kimsu",
+        "S_kimsu_enter_to_elev",
+        "S_kimsu_elev_to_4f",
+        "S_4f_to_stepano",
+        "S_stepano_to_betweenNM",
+        "S_betweenNM_to_maria",
+        "S_maria_to_mariaElev",
+        "S_mariaElev_to_nicols",
+        "S_nicols_to_shindorim",
+        "S_shindorim_to_ds",
+        "S_ds_to_ds3f",
+        "S_ds3f_to_rampMid",
+        "S_rampMid_to_mikael"
+      ],
+      "title": "정문 → 미카엘관(경사로)"
+    },    
+    {
+      "id": "mikael_to_gate",
+      "from": "미카엘관",
+      "to": "정문",
+      "profile": "default",
+      "segments": [
+        "S_mikael_to_rampMid",
+        "S_rampMid_to_ds3f_back",
+        "S_ds3f_to_ds_back",
+        "S_ds_to_shindorim",
+        "S_shindorim_to_nicols",
+        "S_nicols_to_mariaElev",
+        "S_mariaElev_to_maria_back",
+        "S_maria_to_betweenNM",
+        "S_betweenNM_to_stepano_back",
+        "S_stepano_to_4f_back",
+        "S_4f_to_kimsu_elev_back",
+        "S_kimsu_elev_to_enter_back",
+        "S_kimsu_enter_to_gate"
+      ],
+      "title": "미카엘관 → 정문(경사로)"
+    },
+    {
+      "id": "kimsu_to_mikael",
+      "from": "김수환관",
+      "to": "미카엘관",
+      "profile": "default",
+      "segments": [
+        "S_kimsu_elev_to_4f",
+        "S_4f_to_stepano",
+        "S_stepano_to_betweenNM",
+        "S_betweenNM_to_maria",
+        "S_maria_to_mariaElev",
+        "S_mariaElev_to_nicols",
+        "S_nicols_to_shindorim",
+        "S_shindorim_to_ds",
+        "S_ds_to_ds3f",
+        "S_ds3f_to_rampMid",
+        "S_rampMid_to_mikael"
+      ],
+      "title": "김수환관 → 미카엘관(경사로)"
+    },
+    {
+      "id": "mikael_to_kimsu",
+      "from": "미카엘관",
+      "to": "김수환관",
+      "profile": "default",
+      "segments": [
+        "S_mikael_to_rampMid",
+        "S_rampMid_to_ds3f_back",
+        "S_ds3f_to_ds_back",
+        "S_ds_to_shindorim",
+        "S_shindorim_to_nicols",
+        "S_nicols_to_mariaElev",
+        "S_mariaElev_to_maria_back",
+        "S_maria_to_betweenNM",
+        "S_betweenNM_to_stepano_back",
+        "S_stepano_to_4f_back",
+        "S_4f_to_kimsu_elev_back"
+      ],
+      "title": "미카엘관 → 김수환관(경사로)"
+    },
+    {
+      "id": "maria_to_mikael",
+      "from": "마리아관",
+      "to": "미카엘관",
+      "profile": "default",
+      "segments": [
+        "S_maria_to_mariaElev",
+        "S_mariaElev_to_nicols",
+        "S_nicols_to_shindorim",
+        "S_shindorim_to_ds",
+        "S_ds_to_ds3f",
+        "S_ds3f_to_rampMid",
+        "S_rampMid_to_mikael"
+      ],
+      "title": "마리아관 → 미카엘관(경사로)"
+    },
+    {
+      "id": "mikael_to_maria",
+      "from": "미카엘관",
+      "to": "마리아관",
+      "profile": "default",
+      "segments": [
+        "S_mikael_to_rampMid",
+        "S_rampMid_to_ds3f_back",
+        "S_ds3f_to_ds_back",
+        "S_ds_to_shindorim",
+        "S_shindorim_to_nicols",
+        "S_nicols_to_mariaElev",
+        "S_mariaElev_to_maria_back"
+      ],
+      "title": "미카엘관 → 마리아관(경사로)"
+    },
+    {
+      "id": "nicols_to_mikael",
+      "from": "니콜스관",
+      "to": "미카엘관",
+      "profile": "default",
+      "segments": [
+        "S_nicols_to_shindorim",
+        "S_shindorim_to_ds",
+        "S_ds_to_ds3f",
+        "S_ds3f_to_rampMid",
+        "S_rampMid_to_mikael"
+      ],
+      "title": "니콜스관 → 미카엘관(경사로)"
+    },
+    {
+      "id": "mikael_to_nicols",
+      "from": "미카엘관",
+      "to": "니콜스관",
+      "profile": "default",
+      "segments": [
+        "S_mikael_to_rampMid",
+        "S_rampMid_to_ds3f_back",
+        "S_ds3f_to_ds_back",
+        "S_ds_to_shindorim",
+        "S_shindorim_to_nicols"
+      ],
+      "title": "미카엘관 → 니콜스관(경사로)"
+    },
+    {
+      "id": "ds_to_mikael",
+      "from": "다솔관",
+      "to": "미카엘관",
+      "profile": "default",
+      "segments": [
+        "S_ds_to_ds3f",
+        "S_ds3f_to_rampMid",
+        "S_rampMid_to_mikael"
+      ],
+      "title": "다솔관 → 미카엘관(경사로)"
+    },
+    {
+      "id": "mikael_to_ds",
+      "from": "미카엘관",
+      "to": "다솔관",
+      "profile": "default",
+      "segments": [
+        "S_mikael_to_rampMid",
+        "S_rampMid_to_ds3f_back",
+        "S_ds3f_to_ds_back"
+      ],
+      "title": "미카엘관 → 다솔관(경사로)"
+    },
+    {
+      "id": "gate_to_centralLib",
+      "from": "정문",
+      "to": "중앙도서관",
+      "profile": "default",
+      "segments": [
+        "S_gate_kimsu",
+        "S_kimsu_enter_to_elev",
+        "S_kimsu_elev_to_4f",
+        "S_4f_to_stepano",
+        "S_stepano_to_betweenNM",
+        "S_betweenNM_to_maria",
+        "S_maria_to_mariaElev",
+        "S_mariaElev_to_nicols",
+        "S_nicols_to_shindorim",
+        "S_shindorim_to_ds",
+        "S_ds_to_ds3f",
+        "S_ds3f_to_rampMid",
+        "S_rampMid_to_centralLib"
+      ],
+      "title": "정문 → 중앙도서관(경사로)"
+    },
+    {
+      "id": "centralLib_to_gate",
+      "from": "중앙도서관",
+      "to": "정문",
+      "profile": "default",
+      "segments": [
+        "S_centralLib_to_rampMid",
+        "S_rampMid_to_ds3f_back",
+        "S_ds3f_to_ds_back",
+        "S_ds_to_shindorim",
+        "S_shindorim_to_nicols",
+        "S_nicols_to_mariaElev",
+        "S_mariaElev_to_maria_back",
+        "S_maria_to_betweenNM",
+        "S_betweenNM_to_stepano_back",
+        "S_stepano_to_4f_back",
+        "S_4f_to_kimsu_elev_back",
+        "S_kimsu_elev_to_enter_back",
+        "S_kimsu_enter_to_gate"
+      ],
+      "title": "중앙도서관 → 정문(경사로)"
+    },
+    {
+      "id": "kimsu_to_centralLib",
+      "from": "김수환관",
+      "to": "중앙도서관",
+      "profile": "default",
+      "segments": [
+        "S_kimsu_elev_to_4f",
+        "S_4f_to_stepano",
+        "S_stepano_to_betweenNM",
+        "S_betweenNM_to_maria",
+        "S_maria_to_mariaElev",
+        "S_mariaElev_to_nicols",
+        "S_nicols_to_shindorim",
+        "S_shindorim_to_ds",
+        "S_ds_to_ds3f",
+        "S_ds3f_to_rampMid",
+        "S_rampMid_to_centralLib"
+      ],
+      "title": "김수환관 → 중앙도서관(경사로)"
+    },
+    {
+      "id": "centralLib_to_kimsu",
+      "from": "중앙도서관",
+      "to": "김수환관",
+      "profile": "default",
+      "segments": [
+        "S_centralLib_to_rampMid",
+        "S_rampMid_to_ds3f_back",
+        "S_ds3f_to_ds_back",
+        "S_ds_to_shindorim",
+        "S_shindorim_to_nicols",
+        "S_nicols_to_mariaElev",
+        "S_mariaElev_to_maria_back",
+        "S_maria_to_betweenNM",
+        "S_betweenNM_to_stepano_back",
+        "S_stepano_to_4f_back",
+        "S_4f_to_kimsu_elev_back"
+      ],
+      "title": "중앙도서관 → 김수환관(경사로)"
+    },
+    {
+      "id": "maria_to_centralLib",
+      "from": "마리아관",
+      "to": "중앙도서관",
+      "profile": "default",
+      "segments": [
+        "S_maria_to_mariaElev",
+        "S_mariaElev_to_nicols",
+        "S_nicols_to_shindorim",
+        "S_shindorim_to_ds",
+        "S_ds_to_ds3f",
+        "S_ds3f_to_rampMid",
+        "S_rampMid_to_centralLib"
+      ],
+      "title": "마리아관 → 중앙도서관(경사로)"
+    },
+    {
+      "id": "centralLib_to_maria",
+      "from": "중앙도서관",
+      "to": "마리아관",
+      "profile": "default",
+      "segments": [
+        "S_centralLib_to_rampMid",
+        "S_rampMid_to_ds3f_back",
+        "S_ds3f_to_ds_back",
+        "S_ds_to_shindorim",
+        "S_shindorim_to_nicols",
+        "S_nicols_to_mariaElev",
+        "S_mariaElev_to_maria_back"
+      ],
+      "title": "중앙도서관 → 마리아관(경사로)"
+    },
+    {
+      "id": "nicols_to_centralLib",
+      "from": "니콜스관",
+      "to": "중앙도서관",
+      "profile": "default",
+      "segments": [
+        "S_nicols_to_shindorim",
+        "S_shindorim_to_ds",
+        "S_ds_to_ds3f",
+        "S_ds3f_to_rampMid",
+        "S_rampMid_to_centralLib"
+      ],
+      "title": "니콜스관 → 중앙도서관(경사로)"
+    },
+    {
+      "id": "centralLib_to_nicols",
+      "from": "중앙도서관",
+      "to": "니콜스관",
+      "profile": "default",
+      "segments": [
+        "S_centralLib_to_rampMid",
+        "S_rampMid_to_ds3f_back",
+        "S_ds3f_to_ds_back",
+        "S_ds_to_shindorim",
+        "S_shindorim_to_nicols"
+      ],
+      "title": "중앙도서관 → 니콜스관(경사로)"
+    },
+    {
+      "id": "ds_to_centralLib",
+      "from": "다솔관",
+      "to": "중앙도서관",
+      "profile": "default",
+      "segments": [
+        "S_ds_to_ds3f",
+        "S_ds3f_to_rampMid",
+        "S_rampMid_to_centralLib"
+      ],
+      "title": "다솔관 → 중앙도서관(경사로)"
+    },
+    {
+      "id": "centralLib_to_ds",
+      "from": "중앙도서관",
+      "to": "다솔관",
+      "profile": "default",
+      "segments": [
+        "S_centralLib_to_rampMid",
+        "S_rampMid_to_ds3f_back",
+        "S_ds3f_to_ds_back"
+      ],
+      "title": "중앙도서관 → 다솔관(경사로)"
+    },
+    {
+      "id": "mikael_to_centralLib_direct",
+      "from": "미카엘관",
+      "to": "중앙도서관",
+      "profile": "default",
+      "segments": [
+        "S_mikael_to_c1_direct",
+        "S_c1_to_c2_direct",
+        "S_c2_to_centralLib_direct"
+      ],
+      "title": "미카엘관 → 중앙도서관"
+    },
+    {
+      "id": "centralLib_to_mikael_direct",
+      "from": "중앙도서관",
+      "to": "미카엘관",
+      "profile": "default",
+      "segments": [
+        "S_centralLib_to_c2_direct",
+        "S_c2_to_c1_direct_back",
+        "S_c1_to_mikael_direct_back"
+      ],
+      "title": "중앙도서관 → 미카엘관"
+    },
+    {
+      "id": "gate_to_future",
+      "from": "정문",
+      "to": "학생미래인재관",
+      "profile": "default",
+      "segments": [
+        "S_gate_kimsu",
+        "S_kimsu_enter_to_elev",
+        "S_kimsu_elev_to_4f",
+        "S_4f_to_stepano",
+        "S_stepano_to_betweenNM",
+        "S_betweenNM_to_maria",
+        "S_maria_to_mariaElev",
+        "S_mariaElev_to_nicols",
+        "S_nicols_to_shindorim",
+        "S_nicols4f_to_future1f"  
+      ],
+      "title": "정문 → 학생미래인재관"
+    },
+    {
+      "id": "future_to_gate",
+      "from": "학생미래인재관",
+      "to": "정문",
+      "profile": "default",
+      "segments": [
+        "S_future1f_to_shindorim",
+        "S_shindorim_to_nicols",
+        "S_nicols_to_mariaElev",
+        "S_mariaElev_to_maria_back",
+        "S_maria_to_betweenNM",
+        "S_betweenNM_to_stepano_back",
+        "S_stepano_to_4f_back",
+        "S_4f_to_kimsu_elev_back",
+        "S_kimsu_elev_to_enter_back",
+        "S_kimsu_enter_to_gate"
+      ],
+      "title": "학생미래인재관 → 정문"
+    },
+    {
+      "id": "kimsu_to_future",
+      "from": "김수환관",
+      "to": "학생미래인재관",
+      "profile": "default",
+      "segments": [
+        "S_kimsu_elev_to_4f",
+        "S_4f_to_stepano",
+        "S_stepano_to_betweenNM",
+        "S_betweenNM_to_maria",
+        "S_maria_to_mariaElev",
+        "S_mariaElev_to_nicols",
+        "S_nicols_to_shindorim",
+        "S_nicols4f_to_future1f" 
+      ],
+      "title": "김수환관 → 학생미래인재관"
+    },
+    {
+      "id": "future_to_kimsu",
+      "from": "학생미래인재관",
+      "to": "김수환관",
+      "profile": "default",
+      "segments": [
+        "S_future1f_to_shindorim",
+        "S_shindorim_to_nicols",
+        "S_nicols_to_mariaElev",
+        "S_mariaElev_to_maria_back",
+        "S_maria_to_betweenNM",
+        "S_betweenNM_to_stepano_back",
+        "S_stepano_to_4f_back",
+        "S_4f_to_kimsu_elev_back"
+      ],
+      "title": "학생미래인재관 → 김수환관"
+    },
+    {
+      "id": "maria_to_future",
+      "from": "마리아관",
+      "to": "학생미래인재관",
+      "profile": "default",
+      "segments": [
+        "S_maria_to_mariaElev",
+        "S_mariaElev_to_nicols",
+        "S_nicols_to_shindorim",
+        "S_nicols4f_to_future1f" 
+      ],
+      "title": "마리아관 → 학생미래인재관"
+    },
+    {
+      "id": "future_to_maria",
+      "from": "학생미래인재관",
+      "to": "마리아관",
+      "profile": "default",
+      "segments": [
+        "S_future1f_to_shindorim",
+        "S_shindorim_to_nicols",
+        "S_nicols_to_mariaElev",
+        "S_mariaElev_to_maria_back"
+      ],
+      "title": "학생미래인재관 → 마리아관"
+    },
+    {
+      "id": "nicols_to_future",
+      "from": "니콜스관",
+      "to": "학생미래인재관",
+      "profile": "default",
+      "segments": [
+        "S_nicols_to_shindorim",
+        "S_nicols4f_to_future1f" 
+      ],
+      "title": "니콜스관 → 학생미래인재관"
+    },
+    {
+      "id": "future_to_nicols",
+      "from": "학생미래인재관",
+      "to": "니콜스관",
+      "profile": "default",
+      "segments": [
+        "S_future1f_to_shindorim",
+        "S_shindorim_to_nicols"
+      ],
+      "title": "학생미래인재관 → 니콜스관"
+    },
+    {
+      "id": "ds_to_future",
+      "from": "다솔관",
+      "to": "학생미래인재관",
+      "profile": "default",
+      "segments": [
+        "S_ds_to_future1f"
+      ],
+      "title": "다솔관 → 학생미래인재관"
+    },
+    {
+      "id": "future_to_ds",
+      "from": "학생미래인재관",
+      "to": "다솔관",
+      "profile": "default",
+      "segments": [
+        "S_future1f_to_ds"
+      ],
+      "title": "학생미래인재관 → 다솔관"
+    },
+    {
+      "id": "ds_to_future3f",
+      "from": "다솔관",
+      "to": "학생미래인재관",
+      "profile": "default",
+      "segments": [
+        "S_ds_to_ds3f",
+        "S_ds3f_to_rampMid",
+        "S_rampMid_to_future3f"
+      ],
+      "title": "다솔관 → 학생미래인재관(클러스터)"
+    },
+    {
+      "id": "future3f_to_ds",
+      "from": "학생미래인재관",
+      "to": "다솔관",
+      "profile": "default",
+      "segments": [
+        "S_future3f_to_rampMid",
+        "S_rampMid_to_ds3f_back"
+      ],
+      "title": "학생미래인재관(클러스터) → 다솔관"
+    },
+    {
+      "id": "gate_to_future3f",
+      "from": "정문",
+      "to": "학생미래인재관",
+      "profile": "default",
+      "segments": [
+        "S_gate_kimsu",
+        "S_kimsu_enter_to_elev",
+        "S_kimsu_elev_to_4f",
+        "S_4f_to_stepano",
+        "S_stepano_to_betweenNM",
+        "S_betweenNM_to_maria",
+        "S_maria_to_mariaElev",
+        "S_mariaElev_to_nicols",
+        "S_nicols_to_shindorim",
+        "S_shindorim_to_ds",
+        "S_ds_to_ds3f",
+        "S_ds3f_to_rampMid",
+        "S_rampMid_to_future3f"
+      ],
+      "title": "정문 → 학생미래인재관(클러스터)"
+    },
+    {
+      "id": "kimsu_to_future3f",
+      "from": "김수환관",
+      "to": "학생미래인재관",
+      "profile": "default",
+      "segments": [
+        "S_kimsu_elev_to_4f",
+        "S_4f_to_stepano",
+        "S_stepano_to_betweenNM",
+        "S_betweenNM_to_maria",
+        "S_maria_to_mariaElev",
+        "S_mariaElev_to_nicols",
+        "S_nicols_to_shindorim",
+        "S_shindorim_to_ds",
+        "S_ds_to_ds3f",
+        "S_ds3f_to_rampMid",
+        "S_rampMid_to_future3f"
+      ],
+      "title": "김수환관 → 학생미래인재관(클러스터)"
+    },
+    {
+      "id": "maria_to_future3f",
+      "from": "마리아관",
+      "to": "학생미래인재관",
+      "profile": "default",
+      "segments": [
+        "S_maria_to_mariaElev",
+        "S_mariaElev_to_nicols",
+        "S_nicols_to_shindorim",
+        "S_shindorim_to_ds",
+        "S_ds_to_ds3f",
+        "S_ds3f_to_rampMid",
+        "S_rampMid_to_future3f"
+      ],
+      "title": "마리아관 → 학생미래인재관(클러스터)"
+    },
+    {
+      "id": "nicols_to_future3f",
+      "from": "니콜스관",
+      "to": "학생미래인재관",
+      "profile": "default",
+      "segments": [
+        "S_nicols_to_shindorim",
+        "S_shindorim_to_ds",
+        "S_ds_to_ds3f",
+        "S_ds3f_to_rampMid",
+        "S_rampMid_to_future3f"
+      ],
+      "title": "니콜스관 → 학생미래인재관(클러스터)"
+    },
+    {
+      "id": "future3f_to_gate",
+      "from": "학생미래인재관",
+      "to": "정문",
+      "profile": "default",
+      "segments": [
+        "S_future3f_to_rampMid",
+        "S_rampMid_to_ds3f_back",
+        "S_ds3f_to_ds_back",
+        "S_ds_to_shindorim",
+        "S_shindorim_to_nicols",
+        "S_nicols_to_mariaElev",
+        "S_mariaElev_to_maria_back",
+        "S_maria_to_betweenNM",
+        "S_betweenNM_to_stepano_back",
+        "S_stepano_to_4f_back",
+        "S_4f_to_kimsu_elev_back",
+        "S_kimsu_elev_to_enter_back",
+        "S_kimsu_enter_to_gate"
+      ],
+      "title": "학생미래인재관(클러스터) → 정문"
+    },
+    {
+      "id": "future3f_to_kimsu",
+      "from": "학생미래인재관",
+      "to": "김수환관",
+      "profile": "default",
+      "segments": [
+        "S_future3f_to_rampMid",
+        "S_rampMid_to_ds3f_back",
+        "S_ds3f_to_ds_back",
+        "S_ds_to_shindorim",
+        "S_shindorim_to_nicols",
+        "S_nicols_to_mariaElev",
+        "S_mariaElev_to_maria_back",
+        "S_maria_to_betweenNM",
+        "S_betweenNM_to_stepano_back",
+        "S_stepano_to_4f_back",
+        "S_4f_to_kimsu_elev_back"
+      ],
+      "title": "학생미래인재관(클러스터) → 김수환관"
+    },
+    {
+      "id": "future3f_to_maria",
+      "from": "학생미래인재관",
+      "to": "마리아관",
+      "profile": "default",
+      "segments": [
+        "S_future3f_to_rampMid",
+        "S_rampMid_to_ds3f_back",
+        "S_ds3f_to_ds_back",
+        "S_ds_to_shindorim",
+        "S_shindorim_to_nicols",
+        "S_nicols_to_mariaElev",
+        "S_mariaElev_to_maria_back"
+      ],
+      "title": "학생미래인재관(클러스터) → 마리아관"
+    },
+    {
+      "id": "future3f_to_nicols",
+      "from": "학생미래인재관",
+      "to": "니콜스관",
+      "profile": "default",
+      "segments": [
+        "S_future3f_to_rampMid",
+        "S_rampMid_to_ds3f_back",
+        "S_ds3f_to_ds_back",
+        "S_ds_to_shindorim",
+        "S_shindorim_to_nicols"
+      ],
+      "title": "학생미래인재관(클러스터) → 니콜스관"
+    },
+    {
+      "id": "mikael_to_future3f",
+      "from": "미카엘관",
+      "to": "학생미래인재관",
+      "profile": "default",
+      "segments": [
+        "S_mikael_to_rampMid",
+        "S_rampMid_to_future3f"
+      ],
+      "title": "미카엘관 → 학생미래인재관(클러스터)"
+    },
+    {
+      "id": "centralLib_to_future3f",
+      "from": "중앙도서관",
+      "to": "학생미래인재관",
+      "profile": "default",
+      "segments": [
+        "S_centralLib_to_rampMid",
+        "S_rampMid_to_future3f"
+      ],
+      "title": "중앙도서관 → 학생미래인재관(클러스터)"
+    },
+    {
+      "id": "future3f_to_mikael",
+      "from": "학생미래인재관",
+      "to": "미카엘관",
+      "profile": "default",
+      "segments": [
+        "S_future3f_to_rampMid",
+        "S_rampMid_to_mikael"
+      ],
+      "title": "학생미래인재관(클러스터) → 미카엘관"
+    },
+    {
+      "id": "future3f_to_centralLib",
+      "from": "학생미래인재관",
+      "to": "중앙도서관",
+      "profile": "default",
+      "segments": [
+        "S_future3f_to_rampMid",
+        "S_rampMid_to_centralLib"
+      ],
+      "title": "학생미래인재관(클러스터) → 중앙도서관"
+    },
+    {
+      "id": "gate_to_andrea",
+      "from": "정문",
+      "to": "안드레아관",
+      "profile": "default",
+      "segments": [
+        "S_gate_kimsu",
+        "S_kimsu_enter_to_elev",
+        "S_kimsu_elev_to_4f",
+        "S_4f_to_stepano",
+        "S_stepano_to_betweenNM",
+        "S_betweenNM_to_andrea"
+      ],
+      "title": "정문 → 안드레아관"
+    },
+    {
+      "id": "andrea_to_gate",
+      "from": "안드레아관",
+      "to": "정문",
+      "profile": "default",
+      "segments": [
+        "S_andrea_to_betweenNM",
+        "S_betweenNM_to_stepano_back",
+        "S_stepano_to_4f_back",
+        "S_4f_to_kimsu_elev_back",
+        "S_kimsu_elev_to_enter_back",
+        "S_kimsu_enter_to_gate"
+      ],
+      "title": "안드레아관 → 정문"
+    },
+    {
+      "id": "kimsu_to_andrea",
+      "from": "김수환관",
+      "to": "안드레아관",
+      "profile": "default",
+      "segments": [
+        "S_kimsu_elev_to_4f",
+        "S_4f_to_stepano",
+        "S_stepano_to_betweenNM",
+        "S_betweenNM_to_andrea"
+      ],
+      "title": "김수환관 → 안드레아관"
+    },
+    {
+      "id": "andrea_to_kimsu",
+      "from": "안드레아관",
+      "to": "김수환관",
+      "profile": "default",
+      "segments": [
+        "S_andrea_to_betweenNM",
+        "S_betweenNM_to_stepano_back",
+        "S_stepano_to_4f_back",
+        "S_4f_to_kimsu_elev_back"
+      ],
+      "title": "안드레아관 → 김수환관"
+    },
+    {
+      "id": "maria_to_andrea",
+      "from": "마리아관",
+      "to": "안드레아관",
+      "profile": "default",
+      "segments": [
+        "S_maria_to_andrea"
+      ],
+      "title": "마리아관 → 안드레아관"
+    },
+    {
+      "id": "andrea_to_maria",
+      "from": "안드레아관",
+      "to": "마리아관",
+      "profile": "default",
+      "segments": [
+        "S_andrea_to_maria"
+      ],
+      "title": "안드레아관 → 마리아관"
+    },
+    {
+      "id": "nicols_to_andrea",
+      "from": "니콜스관",
+      "to": "안드레아관",
+      "profile": "default",
+      "segments": [
+        "S_nicols_to_andrea"
+      ],
+      "title": "니콜스관(1층) → 안드레아관"
+    },
+    {
+      "id": "andrea_to_nicols",
+      "from": "안드레아관",
+      "to": "니콜스관",
+      "profile": "default",
+      "segments": [
+        "S_andrea_to_nicols"
+      ],
+      "title": "안드레아관 → 니콜스관(1층)"
+    },
+    {
+      "id": "nicols_via_maria_to_andrea",
+      "from": "니콜스관",
+      "to": "안드레아관",
+      "profile": "default",
+      "segments": [
+        "S_nicols_to_mariaElev",
+        "S_mariaElev_to_maria",
+        "S_maria_to_andrea"
+      ],
+      "title": "니콜스관 → 안드레아관"
+    },
+    {
+      "id": "andrea_via_maria_to_nicols",
+      "from": "안드레아관",
+      "to": "니콜스관",
+      "profile": "default",
+      "segments": [
+        "S_andrea_to_maria",
+        "S_maria_to_mariaElev",
+        "S_mariaElev_to_nicols"
+      ],
+      "title": "안드레아관 → 니콜스관"
+    },
+    {
+      "id": "ds_to_andrea_via_maria",
+      "from": "다솔관",
+      "to": "안드레아관",
+      "profile": "default",
+      "segments": [
+        "S_ds_to_shindorim",
+        "S_shindorim_to_nicols",
+        "S_nicols_to_mariaElev",
+        "S_mariaElev_to_maria",
+        "S_maria_to_andrea"
+      ],
+      "title": "다솔관 → 안드레아관"
+    },
+    {
+      "id": "andrea_to_ds_via_maria",
+      "from": "안드레아관",
+      "to": "다솔관",
+      "profile": "default",
+      "segments": [
+        "S_andrea_to_maria",
+        "S_maria_to_mariaElev",
+        "S_mariaElev_to_nicols",
+        "S_nicols_to_shindorim",
+        "S_shindorim_to_ds"
+      ],
+      "title": "안드레아관 → 다솔관"
+    },
+    {
+      "id": "future_to_andrea_via_maria",
+      "from": "학생미래인재관",
+      "to": "안드레아관",
+      "profile": "default",
+      "segments": [
+        "S_future1f_to_shindorim",
+        "S_shindorim_to_nicols",
+        "S_nicols_to_mariaElev",
+        "S_mariaElev_to_maria",
+        "S_maria_to_andrea"
+      ],
+      "title": "학생미래인재관 → 안드레아관"
+    },
+    {
+      "id": "andrea_to_future_via_maria",
+      "from": "안드레아관",
+      "to": "학생미래인재관",
+      "profile": "default",
+      "segments": [
+        "S_andrea_to_maria",
+        "S_maria_to_mariaElev",
+        "S_mariaElev_to_nicols",
+        "S_nicols_to_shindorim",
+        "S_future1f_to_shindorim" 
+      ],
+      "title": "안드레아관 → 학생미래인재관"
+    },
+    {
+      "id": "future3f_to_andrea_via_ds",
+      "from": "학생미래인재관",
+      "to": "안드레아관",
+      "profile": "default",
+      "segments": [
+        "S_future3f_to_rampMid",
+        "S_rampMid_to_ds3f_back",
+        "S_ds3f_to_ds_back",
+        "S_ds_to_shindorim",
+        "S_shindorim_to_nicols",
+        "S_nicols_to_mariaElev",
+        "S_mariaElev_to_maria",
+        "S_maria_to_andrea"
+      ],
+      "title": "학생미래인재관(클러스터) → 안드레아관"
+    },
+    {
+      "id": "andrea_to_future3f_via_ds",
+      "from": "안드레아관",
+      "to": "학생미래인재관",
+      "profile": "default",
+      "segments": [
+        "S_andrea_to_maria",
+        "S_maria_to_mariaElev",
+        "S_mariaElev_to_nicols",
+        "S_nicols_to_shindorim",
+        "S_shindorim_to_ds",
+        "S_ds_to_ds3f",
+        "S_ds3f_to_rampMid",
+        "S_rampMid_to_future3f"
+      ],
+      "title": "안드레아관 → 학생미래인재관(클러스터)"
+    },
+    {
+      "id": "mikael_to_andrea_via_ds",
+      "from": "미카엘관",
+      "to": "안드레아관",
+      "profile": "default",
+      "segments": [
+        "S_mikael_to_rampMid",
+        "S_rampMid_to_ds3f_back",
+        "S_ds3f_to_ds_back",
+        "S_ds_to_shindorim",
+        "S_shindorim_to_nicols",
+        "S_nicols_to_mariaElev",
+        "S_mariaElev_to_maria",
+        "S_maria_to_andrea"
+      ],
+      "title": "미카엘관 → 안드레아관"
+    },
+    {
+      "id": "andrea_to_mikael_via_ds",
+      "from": "안드레아관",
+      "to": "미카엘관",
+      "profile": "default",
+      "segments": [
+        "S_andrea_to_maria",
+        "S_maria_to_mariaElev",
+        "S_mariaElev_to_nicols",
+        "S_nicols_to_shindorim",
+        "S_shindorim_to_ds",
+        "S_ds_to_ds3f",
+        "S_ds3f_to_rampMid",
+        "S_rampMid_to_mikael"
+      ],
+      "title": "안드레아관 → 미카엘관"
+    },
+    {
+      "id": "centralLib_to_andrea_via_ds",
+      "from": "중앙도서관",
+      "to": "안드레아관",
+      "profile": "default",
+      "segments": [
+        "S_centralLib_to_rampMid",
+        "S_rampMid_to_ds3f_back",
+        "S_ds3f_to_ds_back",
+        "S_ds_to_shindorim",
+        "S_shindorim_to_nicols",
+        "S_nicols_to_mariaElev",
+        "S_mariaElev_to_maria",
+        "S_maria_to_andrea"
+      ],
+      "title": "중앙도서관 → 안드레아관"
+    },
+    {
+      "id": "andrea_to_centralLib_via_ds",
+      "from": "안드레아관",
+      "to": "중앙도서관",
+      "profile": "default",
+      "segments": [
+        "S_andrea_to_maria",
+        "S_maria_to_mariaElev",
+        "S_mariaElev_to_nicols",
+        "S_nicols_to_shindorim",
+        "S_shindorim_to_ds",
+        "S_ds_to_ds3f",
+        "S_ds3f_to_rampMid",
+        "S_rampMid_to_centralLib"
+      ],
+      "title": "안드레아관 → 중앙도서관"
+    }
+ ]   
+}

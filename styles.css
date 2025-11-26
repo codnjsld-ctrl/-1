@@ -1,0 +1,268 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial}
+.topbar{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 14px;background:#f5f7fb;border-bottom:1px solid #e5e7eb}
+.topbar h1{font-size:16px;margin:0}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+main{display:grid;grid-template-columns:1fr 340px;height:calc(100vh - 56px)}
+#map{width:100%;height:100%}
+#panel{padding:12px;overflow:auto;border-left:1px solid #e5e7eb;background:#fff}
+#panel h2,#panel h3{margin:6px 0}
+#panel input{width:100%;margin:6px 0;padding:8px}
+button{padding:8px 10px;border:1px solid #d1d5db;border-radius:10px;background:#fff;cursor:pointer}
+button:hover{background:#f3f4f6}
+#info{font-size:14px;line-height:1.4}
+.marker-badge{display:inline-block;margin-right:6px;padding:2px 6px;border-radius:8px;font-size:12px;background:#eef2ff;border:1px solid #c7d2fe}
+
+#coordbox{
+  position:fixed; left:10px; bottom:10px; 
+  background:rgba(0,0,0,.7); color:#fff; 
+  padding:6px 10px; border-radius:8px; 
+  font-size:12px; z-index:1000; 
+  pointer-events:none; user-select:text;
+}
+.step-pin {
+  background:#2563eb; color:#fff; border-radius:9999px;
+  width:26px; height:26px; line-height:26px; text-align:center;
+  border:2px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.25);
+  font-weight:700;
+}
+
+/* 패널 레이아웃 */
+#panel section{padding:12px 10px;border-bottom:1px solid #eef2f7}
+#panel h2{margin:0 0 8px;font-size:16px}
+#panel h3{margin:12px 0 6px;font-size:14px;color:#334155}
+
+/* 패널 공통 레이아웃 (데스크탑: 오른쪽, 세로 한 칸) */
+.panel-content{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+/* 바텀시트 핸들 (데스크탑에서는 거의 표시만) */
+.sheet-handle{
+  display:none; /* 모바일에서만 보이게, 아래 media에서 override */
+}
+.sheet-grip{
+  display:block;
+  margin:6px auto 4px;
+  width:40px;
+  height:4px;
+  border-radius:999px;
+  background:#cbd5e1;
+}
+
+
+/* 길찾기 폼 카드 느낌 */
+.route-form{
+  background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;margin:10px;
+  box-shadow:0 1px 2px rgba(0,0,0,.04);
+}
+.route-form label{display:block;margin:8px 0}
+.route-form input{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:10px}
+.route-form button{width:100%;margin-top:8px;padding:10px;border-radius:12px}
+
+/* 정보 패널 카드 */
+.info-panel{
+  background:#fff;border:1px solid #e2e8f0;border-radius:12px;margin:10px;
+  box-shadow:0 1px 2px rgba(0,0,0,.04);
+}
+#info{font-size:14px;line-height:1.5}
+
+/* ===== 단계 리스트(색 동그라미 번호) ===== */
+ol.steps{counter-reset: step;margin:8px 0 0 0;padding:0}
+ol.steps li{
+  list-style:none; position:relative; padding-left:40px;
+  margin:10px 0; line-height:1.45; background:#f9fafb;border:1px solid #eef2f7;border-radius:10px;padding:10px 10px 10px 44px;
+}
+ol.steps li::before{
+  counter-increment: step; content: counter(step);
+  position:absolute; left:10px; top:50%; transform:translateY(-50%);
+  width:24px; height:24px; border-radius:9999px;
+  background:#2563eb; color:#fff; font-weight:700;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 1px 2px rgba(0,0,0,.15);
+}
+
+
+@media (max-width: 520px){
+  .rt-grid{ grid-template-columns:1fr; }
+}
+
+/* ===== 모바일: 위 지도 / 아래 2열 패널 ===== */
+@media (max-width: 768px){
+  body, html { height:100%; overflow:hidden; }
+
+  .topbar { flex-direction: column; gap: 8px; }
+  .actions { flex-wrap: wrap; }
+
+  main{
+    display:flex;
+    flex-direction:column;
+    height:calc(100vh - 56px); /* 헤더 제외 */
+  }
+
+  /* 지도는 남는 공간을 차지 (고정 높이 제거) */
+  #map{
+    flex:1 1 auto;
+    width:100%;
+    height:auto;              /* ← 60vh 제거 */
+  }
+
+    /* 바텀시트 형태의 패널 (네이버지도 느낌) */
+  #panel{
+    position:fixed;
+    left:0;
+    right:0;
+    bottom:0;
+    max-height:75vh;
+    border-left:none;
+    border-top:1px solid #e5e7eb;
+    background:#fff;
+    padding:0;
+    box-shadow:0 -6px 18px rgba(15,23,42,.25);
+    transition:transform .25s ease;
+    z-index:500;
+  }
+
+  /* 기본 상태: 화면 아래에서 40%만 올라온 상태 */
+  #panel.sheet-half{
+    transform:translateY(40%);
+  }
+  /* 완전히 펼친 상태 */
+  #panel.sheet-full{
+    transform:translateY(0%);
+  }
+  /* 숨김 상태: 손잡이만 살짝 보이게 */
+  #panel.sheet-hidden{
+    transform:translateY(calc(100% - 32px));
+  }
+
+  .sheet-handle{
+    display:flex;
+    justify-content:center;
+    padding:8px 0 4px;
+    cursor:pointer;
+    touch-action:none;
+  }
+
+  .panel-content{
+    padding:8px 12px 12px;
+    max-height:calc(75vh - 24px);
+    overflow-y:auto;
+  }
+
+  /* 모바일에선 오버레이 위젯 숨김 (기존 코드 유지) */
+  #rt-widget{ display:none; }
+  #coordbox{ display:none; }
+
+  /* === 패널 글씨 컴팩트(더 많이 보이게) === */
+  #panel h2{
+    font-size:15px;
+    margin:6px 0 8px;
+  }
+  #panel, #panel p, #panel li, #panel div, #panel span{
+    font-size:13px;
+    line-height:1.35;
+  }
+  #panel .info-panel p{ margin:2px 0; }
+
+
+  /* 모바일에선 오버레이 위젯 숨김 */
+  #rt-widget{ display:none; }
+
+  #coordbox{ display:none; }
+
+  /* === 패널 글씨 컴팩트(더 많이 보이게) === */
+  #panel h2{
+    font-size:15px;
+    margin:6px 0 8px;
+  }
+  #panel, #panel p, #panel li, #panel div, #panel span{
+    font-size:13px;
+    line-height:1.35;
+  }
+  #panel .info-panel p{ margin:2px 0; }
+}
+
+/* ===== UI 스케일 변수: 여기서 전체 밀도 조절(0.75 = 75%) ===== */
+:root{
+  --ui-scale: 0.75;
+  --topbar-h: 56px;            /* 헤더 높이(필요시 조정) */
+
+  /* 글자 기본값(브라우저 기본 16px 기준) */
+  --font-base: calc(16px * var(--ui-scale));
+
+  /* 공통 여백/라운드/컨트롤 높이 */
+  --space-1: calc(4px  * var(--ui-scale));
+  --space-2: calc(8px  * var(--ui-scale));
+  --space-3: calc(12px * var(--ui-scale));
+  --radius:  calc(10px * var(--ui-scale));
+  --ctl-h:   calc(40px * var(--ui-scale));
+}
+
+/* 폰트 사이즈만 전역 축소 — 레이아웃은 그대로 100vh 유지 */
+html { font-size: var(--font-base); }
+
+/* 전체를 뷰포트에 꽉 채움 (transform 안 씀) */
+html, body{
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* 상단바/메인 레이아웃은 “정확한 높이”로 */
+.topbar{
+  padding: var(--space-2) var(--space-3);
+}
+main{
+  height: calc(100vh - var(--topbar-h));
+}
+
+/* ===== 상단바 미니 길찾기 (모바일 최적화) ===== */
+.route-mini{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #fff;
+}
+
+/* 두 입력칸 길이 동일 */
+.route-mini input{
+  flex: 0 1 38vw;          /* 모바일에서 짧게 */
+  max-width: 180px;        /* 너무 길어지지 않게 상한 */
+  min-width: 110px;        /* 너무 짧아지지 않게 하한 */
+  padding: 8px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  font-size: 16px;
+}
+.route-mini .sep{
+  color:#94a3b8; font-weight:700; user-select:none;
+}
+
+/* 길찾기 버튼 */
+.route-mini button#routeBtn{
+  padding: 8px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  background: #2563eb;
+  color: #fff; font-weight: 600;
+}
+.route-mini button#routeBtn:hover{ filter: brightness(1.05); }
+
+/* 화면이 더 좁으면 자동 균등 배치 */
+@media (max-width: 480px){
+  .route-mini{
+    gap: 4px;
+    padding: 6px;
+  }
+  .route-mini input{
+    flex-basis: 34vw;      /* 더 짧게 */
+    max-width: 150px;
+  }
+}
